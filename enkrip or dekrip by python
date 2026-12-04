@@ -1,0 +1,92 @@
+# download library cryptography dulu 
+from cryptography.fernet import Fernet, InvalidToken
+
+def generate_key():
+    key = Fernet.generate_key()
+
+    with open("secret.key", "wb") as file:
+        file.write(key)
+
+    print("\n[+] Secret key berhasil dibuat!")
+    print("[+] Disimpan di secret.key")
+
+
+def load_key():
+    try:
+        with open("secret.key", "rb") as file:
+            return file.read()
+    except FileNotFoundError:
+        print("\n[-] Secret key tidak ditemukan!")
+        print("[!] Generate key terlebih dahulu.")
+        return None
+
+
+def encrypt_text():
+    key = load_key()
+
+    if key is None:
+        return
+
+    message = input("\nMasukkan teks: ")
+
+    fernet = Fernet(key)
+    encrypted = fernet.encrypt(message.encode())
+
+    print("\n[+] ENCRYPTION BERHASIL")
+    print("Ciphertext:")
+    print(encrypted.decode())
+
+
+def decrypt_text():
+    key = load_key()
+
+    if key is None:
+        return
+
+    encrypted = input("\nMasukkan ciphertext: ")
+
+    try:
+        fernet = Fernet(key)
+        decrypted = fernet.decrypt(encrypted.encode())
+
+        print("\n[+] DECRYPTION BERHASIL")
+        print("Plaintext:")
+        print(decrypted.decode())
+
+    except InvalidToken:
+        print("\n[-] Gagal! Ciphertext atau key tidak valid.")
+
+
+def main():
+    while True:
+        print("\n============================")
+        print("   PYTHON ENCRYPTION TOOL")
+        print("============================")
+        print("1. Generate Secret Key")
+        print("2. Encrypt Text")
+        print("3. Decrypt Text")
+        print("4. Exit")
+
+        choice = input("\nPilih menu (1-4): ")
+
+        if choice == "1":
+            generate_key()
+
+        elif choice == "2":
+            encrypt_text()
+
+        elif choice == "3":
+            decrypt_text()
+
+        elif choice == "4":
+            print("\n[*] Program selesai.")
+            break
+
+        else:
+            print("\n[-] Pilihan tidak valid!")
+
+
+if __name__ == "__main__":
+    main()
+
+print("\n=== BY NOVAL ===")
