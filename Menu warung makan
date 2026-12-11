@@ -1,0 +1,83 @@
+print("===== KASIR RESTORAN =====")
+print("1. Nasi Goreng  : Rp15.000")
+print("2. Mie Goreng   : Rp12.000")
+print("3. Ayam Geprek  : Rp18.000")
+print("4. Es Teh       : Rp5.000")
+print("5. Es Jeruk     : Rp7.000")
+
+total = 0
+
+while True:
+    
+    pilihan = int(input("\nPilih menu (1-5): "))
+
+    if pilihan == 1:
+        harga = 15000
+        nama = "Nasi Goreng"
+    elif pilihan == 2:
+        harga = 12000
+        nama = "Mie Goreng"
+    elif pilihan == 3:
+        harga = 18000
+        nama = "Ayam Geprek"
+    elif pilihan == 4:
+        harga = 5000
+        nama = "Es Teh"
+    elif pilihan == 5:
+        harga = 7000
+        nama = "Es Jeruk"
+    else:
+        print("Pilihan tidak tersedia!")
+        continue
+
+    jumlah = int(input("Masukkan jumlah pesanan: "))
+
+    if jumlah <= 0:
+        print("Jumlah pesanan harus lebih dari 0!")
+        continue
+
+    subtotal = harga * jumlah
+    total = total + subtotal
+
+    print(nama, "x", jumlah, "= Rp", subtotal)
+
+    lanjut = input("Tambah pesanan? (y/n): ")
+
+    if lanjut == "n":
+        break
+
+print("\n===== TOTAL PEMBAYARAN =====")
+print("Total belanja: Rp", total)
+
+# Menghitung diskon
+if total >= 100000:
+    diskon = total * 20 / 100
+elif total >= 50000:
+    diskon = total * 10 / 100
+elif total >= 25000:
+    diskon = total * 5 / 100
+else:
+    diskon = 0
+
+total_bayar = total - diskon
+
+print("Diskon: Rp", diskon)
+print("Total setelah diskon: Rp", total_bayar)
+
+# Pembayaran
+while True:
+    uang = int(input("Masukkan uang pembayaran: Rp"))
+
+    if uang < total_bayar:
+        print("Uang tidak cukup! Kekurangan: Rp", total_bayar - uang)
+
+    else:
+        kembalian = uang - total_bayar
+        print("\n===== STRUK PEMBAYARAN =====")
+        print("Total belanja:", total)
+        print("Diskon:", diskon)
+        print("Total bayar:", total_bayar)
+        print("Uang pembayaran:", uang)
+        print("Kembalian:", kembalian)
+        print("Terima kasih sudah berbelanja!")
+        break
